@@ -1,14 +1,16 @@
 # SaaS de Páginas de Link na Bio Personalizadas para Criadores
 
 ## Integrantes da Equipe
-- [Nome Completo do Integrante 1]
-- [Nome Completo do Integrante 2]
+- João Paulo Costa Sales
+- Victor Hugo Cândido Feitoza
+- Vinicius Coelho
+- Matheus Cundari
 
 ## Descrição do Projeto
-Plataforma SaaS baseada em microsserviços que permite a criadores de conteúdo gerenciar páginas personalizadas de link na bio com mini blocos de conteúdo, captura de leads, otimização de SEO e rastreamento de cliques em tempo real.
+Plataforma SaaS baseada em microsserviços (Tema 9) que permite a criadores de conteúdo gerenciar páginas personalizadas de link na bio com mini blocos de conteúdo, captura de leads (newsletter), metadados de SEO e rastreamento de cliques em tempo real.
 
 ## Motivos da Seleção do Projeto
-Escolhemos este projeto por se encaixar perfeitamente em uma arquitetura de microsserviços com alta demanda de escalabilidade. Quando um criador publica um link viral, o microsserviço de exibição de páginas recebe picos de acesso e escala automaticamente via Kubernetes (HPA), enquanto os serviços de analytics e banco de dados operam de forma isolada e monitorada via Prometheus e Grafana.
+Escolhemos este projeto por se encaixar perfeitamente em uma arquitetura de microsserviços com demanda variável de tráfego. Quando um criador publica um link viral, o microsserviço de exibição de páginas (`pages-service`) recebe picos de acesso e escala automaticamente via Kubernetes (HPA), enquanto o serviço de rastreamento (`analytics-service`) contabiliza os cliques de forma isolada, com toda a operação monitorada em tempo real via Prometheus e Grafana.
 
 ## Diagrama de Arquitetura (UML - Componentes)
 ```mermaid
@@ -17,24 +19,37 @@ flowchart TD
     Nginx --> Pages[Microsserviço: Pages Service]
     Nginx --> Analytics[Microsserviço: Analytics Service]
     Pages --> Redis[(Cache - Redis)]
-    Pages --> DB[(Banco de Dados - PostgreSQL)]
-    Analytics --> DB
+    Pages --> Postgres[(Banco de Dados - PostgreSQL)]
+    Analytics --> Postgres
     Prometheus[Prometheus] -->|Coleta /metrics| Pages
     Prometheus -->|Coleta /metrics| Analytics
     Grafana[Grafana Dashboards] -->|Consulta| Prometheus
 ```
 
 ## Como Executar
-### Via Docker Compose
-```bash
-docker-compose up --build -d
-```
-- API Gateway: `http://localhost:8080/pages/criador1`
-- Documentação Swagger: `http://localhost:8000/docs` e `http://localhost:8001/docs`
-- Grafana: `http://localhost:3000` (admin/admin)
 
-### Via Kubernetes
+### 1. Via Docker Compose
+Suba toda a infraestrutura (API Gateway, Microsserviços, Prometheus e Grafana):
 ```bash
+docker compose up --build -d
+```
+- **API Gateway (Nginx):** `http://localhost:8080/pages/criador1`
+- **Documentação Swagger (Pages):** `http://localhost:8000/docs`
+- **Documentação Swagger (Analytics):** `http://localhost:8001/docs`
+- **Prometheus:** `http://localhost:9090`
+- **Grafana:** `http://localhost:3000` (usuário: `admin` / senha: `admin`)
+
+### 2. Via Kubernetes (Minikube)
+Como os manifests utilizam `imagePullPolicy: Never`, carregue as imagens locais para o cluster e ative o coletor de métricas antes de aplicar os arquivos:
+```bash
+# Carregar imagens locais no Minikube
+minikube image load linkbio-pages:1.0
+minikube image load linkbio-analytics:1.0
+
+# Ativar o Metrics Server para o HPA funcionar
+minikube addons enable metrics-server
+
+# Aplicar Deployments, Services e HPA
 kubectl apply -f k8s/
 kubectl get pods
 kubectl get hpa
