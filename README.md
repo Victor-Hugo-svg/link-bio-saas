@@ -53,14 +53,15 @@ kubectl get hpa
 ```
 ### Endpoints Disponíveis (substitua `<URL>` pelo endereço gerado acima)
 
- **Pages Service:**
-  * `GET <URL>/pages/criador1` — Retorna os dados e links do perfil
-  * `GET <URL>/docs` — Documentação interativa (Swagger UI)
-  * `GET <URL>/metrics` — Métricas expostas para o Prometheus
-**Analytics Service:**
-  * `POST <URL>/track/{link_id}` — Registra um clique no link (testável via `/docs`)
-  * `GET <URL>/docs` — Documentação interativa (Swagger UI)
-  * `GET <URL>/metrics` — Métricas expostas para o Prometheus
+**Pages Service** (use o endereço gerado por `minikube service pages-service --url`):
+* `GET <URL_PAGES>/pages/criador1` — Retorna os dados e links do perfil
+* `GET <URL_PAGES>/docs` — Documentação interativa (Swagger UI)
+* `GET <URL_PAGES>/metrics` — Métricas expostas para o Prometheus
+
+**Analytics Service** (use o endereço gerado por `minikube service analytics-service --url`):
+* `POST <URL_ANALYTICS>/track/{link_id}` — Registra um clique no link (testável via `/docs`)
+* `GET <URL_ANALYTICS>/docs` — Documentação interativa (Swagger UI)
+* `GET <URL_ANALYTICS>/metrics` — Métricas expostas para o Prometheus
 
 ### Teste de Escalonamento Automático (HPA)
 
