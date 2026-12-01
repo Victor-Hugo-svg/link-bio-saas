@@ -51,6 +51,24 @@ kubectl apply -f k8s/
 kubectl get pods
 kubectl get hpa
 
+### Endpoints Disponíveis (substitua `<URL>` pelo endereço gerado acima)
+
+* **Pages Service:**
+  * `GET <URL>/pages/criador1` — Retorna os dados e links do perfil
+  * `GET <URL>/docs` — Documentação interativa (Swagger UI)
+  * `GET <URL>/metrics` — Métricas expostas para o Prometheus
+* **Analytics Service:**
+  * `POST <URL>/track/{link_id}` — Registra um clique no link (testável via `/docs`)
+  * `GET <URL>/docs` — Documentação interativa (Swagger UI)
+  * `GET <URL>/metrics` — Métricas expostas para o Prometheus
+
+### Teste de Escalonamento Automático (HPA)
+
+Para validar o `HorizontalPodAutoscaler` criando novas réplicas sob alta demanda de CPU, abra dois terminais separados:
+
+1. **Monitorar o HPA em tempo real (Terminal 1):**
+   ```bash
+   kubectl get hpa -w
 # Expor os serviços localmente (em ambientes Windows/Docker driver)
 minikube service pages-service --url
 minikube service analytics-service --url
