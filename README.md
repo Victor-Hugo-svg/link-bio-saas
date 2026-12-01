@@ -51,17 +51,17 @@ kubectl apply -f k8s/
 kubectl get pods
 kubectl get hpa
 ```
-### Endpoints Disponíveis (substitua `<URL>` pelo endereço gerado acima)
+
+### Endpoints Disponíveis (substitua `<URL>` pelo endereço gerado com `minikube service <nome-do-servico> --url`)
 
 **Pages Service** (use o endereço gerado por `minikube service pages-service --url`):
-* `GET <URL_PAGES>/pages/criador1` — Retorna os dados e links do perfil
-* `GET <URL_PAGES>/docs` — Documentação interativa (Swagger UI)
-* `GET <URL_PAGES>/metrics` — Métricas expostas para o Prometheus
+- `GET <URL_PAGES>/pages/criador1` — Retorna os dados e links do perfil
+- `GET <URL_PAGES>/docs` — Documentação interativa (Swagger UI)
+- `GET <URL_PAGES>/metrics` — Métricas expostas para o Prometheus
 
 **Analytics Service** (use o endereço gerado por `minikube service analytics-service --url`):
-* `POST <URL_ANALYTICS>/track/{link_id}` — Registra um clique no link (testável via `/docs`)
-* `GET <URL_ANALYTICS>/docs` — Documentação interativa (Swagger UI)
-* `GET <URL_ANALYTICS>/metrics` — Métricas expostas para o Prometheus
+- `GET <URL_ANALYTICS>/docs` — Interface Swagger para testar o registro de cliques (`POST /track/{link_id}`)
+- `GET <URL_ANALYTICS>/metrics` — Métricas expostas para o Prometheus
 
 ### Teste de Escalonamento Automático (HPA)
 
@@ -70,7 +70,10 @@ Para validar o `HorizontalPodAutoscaler` criando novas réplicas sob alta demand
 1. **Monitorar o HPA em tempo real (Terminal 1):**
    ```bash
    kubectl get hpa -w
-# Expor os serviços localmente (em ambientes Windows/Docker driver)
-minikube service pages-service --url
-minikube service analytics-service --url
-```
+   ```
+
+2. **Simular pico de acesso (Terminal 2):**
+   ```bash
+   kubectl run gerador-carga --rm -i --tty --image=busybox:1.28 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://pages-service:8000/pages/criador1; done"
+   ```
+   *(Acompanhe no Terminal 1 o uso de CPU ultrapassar `50%` e o número de réplicas escalar automaticamente de `2` até `5`. Pressione `Ctrl + C` para encerrar o teste).*
