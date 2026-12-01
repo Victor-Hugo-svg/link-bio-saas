@@ -50,6 +50,8 @@ minikube addons enable metrics-server
 kubectl apply -f k8s/
 kubectl get pods
 kubectl get hpa
+minikube service pages-service --url
+minikube service analytics-service --url
 ```
 
 ### Endpoints Disponíveis (substitua `<URL>` pelo endereço gerado com `minikube service <nome-do-servico> --url`)
