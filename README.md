@@ -50,14 +50,14 @@ minikube addons enable metrics-server
 kubectl apply -f k8s/
 kubectl get pods
 kubectl get hpa
-
+```
 ### Endpoints Disponíveis (substitua `<URL>` pelo endereço gerado acima)
 
-* **Pages Service:**
+ **Pages Service:**
   * `GET <URL>/pages/criador1` — Retorna os dados e links do perfil
   * `GET <URL>/docs` — Documentação interativa (Swagger UI)
   * `GET <URL>/metrics` — Métricas expostas para o Prometheus
-* **Analytics Service:**
+**Analytics Service:**
   * `POST <URL>/track/{link_id}` — Registra um clique no link (testável via `/docs`)
   * `GET <URL>/docs` — Documentação interativa (Swagger UI)
   * `GET <URL>/metrics` — Métricas expostas para o Prometheus
