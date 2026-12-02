@@ -3,7 +3,7 @@
 ## Integrantes da Equipe
 - João Paulo Costa Sales
 - Victor Hugo Cândido Feitoza
-- Vinicius Coelho
+- Vinicius Coelho de Matos Batista
 - Matheus Lopes Cundari
 
 ## Descrição do Projeto
