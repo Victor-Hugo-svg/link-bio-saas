@@ -4,7 +4,7 @@
 - João Paulo Costa Sales
 - Victor Hugo Cândido Feitoza
 - Vinicius Coelho
-- Matheus Cundari
+- Matheus Lopes Cundari
 
 ## Descrição do Projeto
 Plataforma SaaS baseada em microsserviços (Tema 9) para exibição de páginas de link na bio e rastreamento de cliques em tempo real, utilizando o perfil `criador1` pré-carregado e armazenamento em memória como cenário de demonstração da arquitetura distribuída.
